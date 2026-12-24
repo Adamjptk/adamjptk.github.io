@@ -1,88 +1,84 @@
 (() => {
   const menu = document.querySelector("#portfolio-menu");
-  const menuButton = document.querySelector(".portfolio-menu-open");
+  const menuButton = document.querySelector(".menu-disc");
   const bar = document.querySelector(".portfolio-bar");
   const projects = document.querySelector("#gastric-simulator");
   const contact = document.querySelector("#contact");
   if (!projects || !contact) return;
 
   const ridge = document.querySelector(".spectrum-shore");
+  const spacer = document.querySelector(".peak-travel");
+  const cover = contact.querySelector(".closing-cover");
+  const nativeScroll = CSS.supports("(animation-timeline:--peaks) and (timeline-scope:--peaks) and (animation-range:0% 100%)");
+  const layers = [document.querySelector(".motion-pin"), projects.querySelector(".project-stage"), ridge, cover];
+  const sticks = ridge.querySelector(".centroid-sticks");
+  const ground = ridge.querySelector(".spectrum-ground");
   const smoothStep = t => t * t * (3 - 2 * t);
   let lastShift = 0, lastGrowth = -1;
   function updateScroll() {
     const height = Math.max(1, window.innerHeight);
     const seam = contact.getBoundingClientRect().top;
-    const extra = parseFloat(getComputedStyle(contact).marginTop);
-    bar.classList.toggle("over-content", projects.getBoundingClientRect().top <= 0 && seam > 0);
-    // Ease into and out of the extra distance without stopping the page or intercepting input.
+    const extra = nativeScroll ? 0 : spacer.getBoundingClientRect().height;
+    bar.classList.toggle("over-content", projects.getBoundingClientRect().top <= 0 && seam > height * .18);
+    if (nativeScroll) return;
+    // Older browsers use the same curve, applied locally without restyling the whole page.
+    if (!extra) {
+      if (lastGrowth !== -1) {
+        for (const layer of [...layers, sticks, ground]) layer.style.removeProperty("transform");
+        lastShift = 0;
+        lastGrowth = -1;
+      }
+      return;
+    }
     const travel = Math.max(0, height + extra - seam);
     const shift = extra * smoothStep(Math.min(1, travel / (height + extra)));
     if (shift !== lastShift) {
       lastShift = shift;
-      document.body.style.setProperty("--peak-shift", shift + "px");
+      for (const layer of layers) layer.style.transform = shift ? `translateY(${shift}px)` : "";
     }
     // Start at the visible baseline and finish before the contact headline arrives.
     const growth = Math.min(1, travel / (extra + height * .35));
-    if (ridge && growth !== lastGrowth) {
+    if (growth !== lastGrowth) {
       lastGrowth = growth;
       const smooth = smoothStep(growth);
-      ridge.style.setProperty("--stick-growth", String(.08 + .92 * smooth));
-      ridge.style.setProperty("--ground-growth", String(.06 + .94 * smooth * smooth));
+      sticks.style.transform = `scaleY(${.08 + .92 * smooth})`;
+      ground.style.transform = `scaleY(${.06 + .94 * smooth * smooth})`;
     }
   }
   window.addEventListener("scroll", updateScroll, {passive:true});
   window.addEventListener("resize", updateScroll);
   window.addEventListener("pageshow", updateScroll);
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", updateScroll);
   updateScroll();
 
-  // Native dialogs keep keyboard focus inside the overlay and restore it on close.
-  if (typeof menu.showModal !== "function") return;
-  const panel = menu.querySelector(".portfolio-menu-panel");
-  const closeButton = menu.querySelector(".portfolio-menu-close");
-  const glyph = menuButton.querySelector(".menu-glyph");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  for (const control of [menuButton, closeButton, ...panel.querySelectorAll("nav a")]) {
-    control.addEventListener("pointermove", event => {
-      if (event.pointerType === "touch" || reducedMotion.matches) return;
-      control.style.setProperty("--glint", event.offsetX + "px");
-    });
+  // One persistent button owns the three strokes. No focus handoff or glyph swap.
+  const background = [document.querySelector("#motion-study"), contact];
+  function setMenu(open) {
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    menu.inert = !open;
+    menu.classList.toggle("is-open", open);
+    for (const section of background) section.inert = open;
   }
   menuButton.hidden = false;
-  menuButton.addEventListener("click", () => {
-    // Carry the same three strokes into the modal, above the glass as it opens.
-    closeButton.append(glyph);
-    menu.showModal();
-    // Establish the starting scale before transitioning out of the menu button.
-    panel.getBoundingClientRect();
-    menu.classList.add("is-open");
-    menuButton.setAttribute("aria-expanded", "true");
-  });
-  async function dismissMenu(link) {
-    if (!menu.classList.contains("is-open")) return;
-    menu.classList.remove("is-open");
-    // The native dialog stays locked until the glass recedes. Reduced motion skips this.
-    const transitions = [...menu.getAnimations(), ...panel.getAnimations(), ...glyph.getAnimations({subtree:true})];
-    await Promise.allSettled(transitions.map(animation => animation.finished));
-    menuButton.append(glyph);
-    menuButton.setAttribute("aria-expanded", "false");
-    menu.close();
-    if (link) window.location.assign(link.href);
-  }
-  menu.addEventListener("cancel", event => {
+  menuButton.addEventListener("click", () => setMenu(menu.inert));
+  document.addEventListener("keydown", event => {
+    if (menu.inert || event.key !== "Escape") return;
     event.preventDefault();
-    dismissMenu();
+    setMenu(false);
+    menuButton.focus({preventScroll:true});
   });
   menu.addEventListener("click", event => {
-    const link = event.target.closest("a");
-    if (link) {
-      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      dismissMenu(link);
-    } else if (event.target === menu || event.target.closest(".portfolio-menu-close")) {
-      dismissMenu();
+    if (event.target === menu) {
+      setMenu(false);
+      menuButton.focus({preventScroll:true});
+    } else if (event.target.closest("a") && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+      // Unlock the page immediately and let the browser follow the anchor.
+      setMenu(false);
     }
   });
 
+  // The project previews still use native modal dialogs.
   for (const cover of projects.querySelectorAll(".project-shot")) {
     const preview = document.getElementById(cover.getAttribute("aria-controls"));
     const image = preview.querySelector("figure img");

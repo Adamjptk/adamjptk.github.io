@@ -294,10 +294,12 @@
   function resize() {
     const rect=pin.getBoundingClientRect();
     // Full screen changes the length of the scroll sequence. Stay on the same beat.
-    if (contactOffset !== null && !reduced.matches) {
+    // Mobile toolbars resize the visual viewport mid-scroll. Reposition the
+    // page only if the actual pinned layout changed, never during that gesture.
+    if (contactOffset !== null && !reduced.matches && (w !== rect.width || h !== rect.height)) {
       // The ridge changes height with screen width. Keep the mountain edge in place.
       const top = contact.getBoundingClientRect().top - contactOffset * rect.height;
-      window.scrollBy({top, behavior:"instant"});
+      if (Math.abs(top) >= .5) window.scrollBy({top, behavior:"instant"});
     } else if (h && rect.height !== h && !reduced.matches) {
       const top = section.getBoundingClientRect().top;
       const position = -top / h;
