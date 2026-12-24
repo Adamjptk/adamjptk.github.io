@@ -1,0 +1,507 @@
+/* A single pullback ends with all seven projects within reach. */
+.project-zoom {position:relative; color:#1c2025}
+#projects {display:block; outline:none}
+.project-stage, .spectrum-shore {
+  overflow:hidden;
+  background:
+    repeating-linear-gradient(0deg, #fff1 0 1px, transparent 1px 3px, #26384c03 3px 4px, transparent 4px 7px),
+    linear-gradient(90deg, #e1e4e7, #fafbfc 25%, #eceef0 52%, #f9fafb 78%, #e0e3e7);
+}
+.project-images {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));
+  gap:1rem; padding:var(--bar-height) var(--story-left);
+}
+.project-shot {
+  position:relative; display:block; padding:0; border:none; cursor:pointer; overflow:hidden;
+  aspect-ratio:1; border-radius:clamp(.8rem,1.4vw,1.6rem); background:#20232a;
+  box-shadow:0 2px 3px #1f28331c,0 16px 30px -12px #121d2b54;
+  touch-action:manipulation;
+}
+.project-images .project-shot img {height:100%; object-fit:cover; border-radius:0}
+.bike-screens {
+  display:flex; align-items:center; justify-content:center; height:100%; width:100%;
+  gap:2.4%; background:linear-gradient(140deg,#343e52,#111621); padding:3% 4% 8%;
+}
+.project-images .bike-screens img {
+  width:31%; height:100%; object-fit:cover; object-position:50% 40%;
+  border-radius:.55rem; background:#0c1019; box-shadow:0 6px 13px #0005;
+}
+.project-images .bike-screens img:first-child {order:1}
+.project-images .bike-screens img:last-child {order:2}
+.project-images .shot-simulator img[data-slide] {display:none}
+.project-shot .shot-label {pointer-events:none}
+.project-images .shot-simulator {background:#d4dae0}
+.project-images .shot-simulator img {position:static; width:93%; margin:auto; object-fit:contain}
+.project-shot .shot-label {
+  position:absolute; inset:auto 0 0; display:flex; align-items:center; justify-content:space-between;
+  padding:clamp(1.5rem,4.2vh,3rem) clamp(.8rem,1.25vw,1.3rem) clamp(.65rem,1.6vh,1.1rem);
+  font:500 clamp(.88rem,1.18vw,1.3rem)/1.14 var(--font); letter-spacing:-.016em;
+  color:white; text-align:left; text-shadow:0 1px 3px #0006;
+  background:linear-gradient(transparent,#07112140 30%,#050912c9);
+}
+.project-shot .shot-label::after {
+  content:""; flex:none; width:.85em; height:.85em; margin-left:.5em;
+  background:linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,
+             linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat;
+}
+.project-shot:focus-visible {outline:3px solid #304775; outline-offset:4px}
+@media (prefers-reduced-motion:no-preference) {
+  .motion-study.ready {
+    --zoom-length:125svh;
+    /* The length of the final gallery is independent of the original sky. */
+    background-size:100% calc(100% - var(--zoom-length) + 118svh);
+    background-repeat:no-repeat;
+  }
+  .motion-study.ready .motion-pages {z-index:auto}
+  .motion-study.ready .motion-pin {z-index:1}
+  .motion-study.ready :is(.opening, .experience-recap) {position:relative; z-index:2}
+  .motion-study.ready .motion-pin.assembling {mask-image:none}
+  .ready .machine-formation {position:relative; height:112svh}
+  .ready .project-zoom {margin-top:-100svh; height:calc(100svh + var(--zoom-length))}
+  .ready #projects {position:absolute; top:105svh}
+  .ready .project-stage {
+    position:sticky; top:0; height:100svh; opacity:var(--silver,0);
+    overflow:clip; isolation:isolate;
+  }
+  .ready .project-disc {
+    position:absolute; top:50%; left:50%; width:min(100vw,100svh); aspect-ratio:1;
+    border-radius:50%; translate:-50% -50%; transform:var(--disc-pose);
+    background:
+      radial-gradient(ellipse at 40% 18%,#ffffffbd, transparent 63%),
+      linear-gradient(138deg,#e0e4e9 6%,#b6c0cc 51%,#ecf0f4 84%,#fafbfd);
+    box-shadow:inset 1px 2px 3px white,inset -1px -1px 2px #8f98a56b,0 7px 12px #3139440c,0 30px 60px -24px #1a253838;
+  }
+  .ready .project-disc::after {
+    content:""; position:absolute; inset:74% -10% 12%;
+    background:radial-gradient(ellipse,#22293761,transparent 67%); filter:blur(8px);
+  }
+  .ready .project-images {
+    position:absolute; inset:0; display:block; padding:0;
+    transform:scale(var(--photo-zoom,1)); opacity:var(--photo-opacity,0);
+  }
+  .ready .project-shot {
+    position:absolute; left:var(--x); top:var(--y); width:var(--w); height:var(--h);
+    transform:translate(-50%,-50%) rotate(var(--angle)); transition:scale .22s, box-shadow .22s;
+  }
+  .ready .shot-simulator {
+    --x:50%; --y:50%; --w:var(--model-size); --h:var(--model-size); --angle:0deg;
+    background:transparent; border-radius:50%; box-shadow:none; overflow:visible;
+  }
+  .ready .shot-simulator img[data-slide] {
+    display:block; position:absolute; width:min(23vw,44svh); height:21svh;
+    top:calc(50% + 2svh); left:calc(50% + var(--side)); border-radius:clamp(.75rem,1.35vw,1.5rem);
+    transform:translate(-50%,-50%) rotate(var(--tilt)); object-fit:cover;
+    box-shadow:0 2px 3px #1f28331c,0 16px 30px -12px #121d2b54; transition:scale .22s;
+  }
+  .shot-simulator [data-slide="1"] {--side:-33.5vw; --tilt:4deg}
+  .shot-simulator [data-slide="2"] {--side:33.5vw; --tilt:-5deg}
+  .shot-fit        {--x:22%; --y:22%; --w:min(30vw,49svh); --h:27%; --angle:-4deg}
+  .shot-automation {--x:78%; --y:22%; --w:min(30vw,49svh); --h:26%; --angle:4deg}
+  .shot-lcms       {--x:18%; --y:81%; --w:min(25vw,46svh); --h:24%; --angle:-4deg}
+  .shot-proteomics {--x:50%; --y:86%; --w:min(25vw,45svh); --h:18%; --angle:3deg}
+  .shot-service    {--x:82%; --y:81%; --w:min(25vw,46svh); --h:24%; --angle:4deg}
+  @media (hover:hover) {
+    /* The center and the two side photos share one button. Scale only the hovered artwork. */
+    .ready .project-disc, .ready .motion-pin.assembling canvas {transition:scale .22s}
+    .ready .project-shot:not(.shot-simulator):hover,
+    .ready .shot-simulator img[data-slide]:hover,
+    .motion-study.ready:has(.shot-simulator:hover):not(:has(.shot-simulator [data-slide]:hover))
+      :is(.project-disc, .motion-pin.assembling canvas) {scale:1.035}
+  }
+}
+@media (max-aspect-ratio:11/10) and (prefers-reduced-motion:no-preference) {
+  .shot-fit        {--x:30%; --y:21%; --w:49%; --h:min(20%,40vw); --angle:-4deg}
+  .shot-automation {--x:78%; --y:22%; --w:32%; --h:min(19%,42vw); --angle:5deg}
+  .shot-lcms       {--x:18%; --y:77%; --w:25%; --h:min(22%,45vw); --angle:-5deg}
+  .shot-proteomics {--x:50%; --y:82%; --w:26%; --h:min(18%,40vw); --angle:3deg}
+  .shot-service    {--x:82%; --y:77%; --w:25%; --h:min(22%,45vw); --angle:5deg}
+  .ready .shot-simulator img[data-slide] {top:50%; width:21vw; height:min(20svh,43vw)}
+  .shot-simulator [data-slide="1"] {--side:-36.5vw}
+  .shot-simulator [data-slide="2"] {--side:36.5vw}
+}
+@media (min-aspect-ratio:3/4) and (max-aspect-ratio:11/10) and (prefers-reduced-motion:no-preference) {
+  .shot-fit        {--x:24%; --y:20%; --w:35%; --h:19%}
+  .shot-automation {--x:76%; --y:20%; --w:34%; --h:18%}
+  .shot-lcms,.shot-service {--y:79%; --h:19%}
+  .shot-proteomics {--y:84%; --h:17%}
+  .ready .shot-simulator img[data-slide] {width:20vw; height:21svh}
+}
+@media (max-width:760px), (max-height:520px) {
+  .project-shot .shot-label {font-size:clamp(.72rem,3.15vw,.9rem); padding:1.65rem .35rem .65rem; justify-content:center; text-align:center; text-wrap:balance}
+  .project-shot .shot-label::after {display:none}
+}
+@media (max-height:520px) and (min-aspect-ratio:11/10) {
+  .shot-fit,.shot-automation {--y:25%; --h:24%}
+  .project-shot .shot-label {font-size:clamp(.7rem,3svh,.85rem); padding-bottom:.32rem}
+}
+@media (max-height:650px) and (max-aspect-ratio:3/4) {
+  .shot-fit,.shot-automation {--y:22%; --h:18%}
+}
+
+/* Project text and extra images are available only in a preview. */
+.project-preview {
+  position:fixed; inset:0; width:min(59rem,92vw); max-width:none; max-height:91dvh;
+  padding:0; margin:auto; border:none; border-radius:1.35rem; background:#191a1e;
+  color:#fff; box-shadow:0 24px 75px #07101f55; overscroll-behavior:contain;
+}
+.project-preview::backdrop {background:rgb(13 19 29 / 62%); backdrop-filter:blur(8px)}
+.preview-body {
+  display:grid; grid-template-columns:1.1fr 1fr; align-items:center;
+  position:relative; padding:clamp(1rem,2vw,1.65rem); gap:clamp(1.5rem,3.5vw,3.25rem);
+}
+.preview-body figure {margin:0; min-width:0; color:#b9bbc2}
+.preview-body figure img {
+  height:clamp(17rem,58svh,32rem); width:100%; object-fit:contain; background:#0e1014;
+  border-radius:.9rem; touch-action:pan-y pinch-zoom;
+}
+.preview-body figcaption {padding:.85rem 0 0; text-align:center; font:400 .85rem/1.35 var(--font)}
+.preview-copy {padding:2.3rem 1rem 1.35rem 0}
+.project-preview .preview-copy h2 {font:500 clamp(2rem,3.75vw,3.5rem)/1.04 var(--font); letter-spacing:-.045em; margin:0; text-wrap:balance}
+.preview-copy p {
+  margin:1rem 0 1.65rem; color:#d5d6da; text-wrap:pretty;
+  font:400 clamp(1rem,1.25vw,1.12rem)/1.48 var(--font); letter-spacing:-.01em;
+}
+.preview-thumbs {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem}
+.preview-thumbs button {
+  position:relative; display:block; background:#686c73; border:0; padding:0; border-radius:.6rem;
+  opacity:.65; cursor:pointer; aspect-ratio:1.32; min-height:44px;
+}
+.preview-thumbs button:is(:hover,:focus-visible,[aria-pressed=true]) {opacity:1}
+.preview-thumbs button[aria-pressed=true] {outline:2px solid white; outline-offset:2px}
+.preview-thumbs button:focus-visible {outline:3px solid #9ac7ff; outline-offset:3px}
+.preview-thumbs button img {position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:inherit}
+#preview-fit .preview-thumbs img {object-position:50% 41%}
+.preview-close {
+  position:absolute; top:.75rem; right:.75rem; display:grid; place-items:center; width:44px; height:44px;
+  cursor:pointer; border-radius:50%; border:none; background:#131418cf; color:white;
+}
+.preview-close:hover {background:#32353b}
+.preview-close::before,.preview-close::after {
+  content:""; grid-area:1/1; width:20px; height:1.6px; background:currentColor; transform:rotate(45deg)
+}
+.preview-close::after {transform:rotate(-45deg)}
+@media (max-width:680px) and (orientation:portrait) {
+  .project-preview {width:min(92vw,30rem); max-height:94dvh}
+  .preview-body {display:flex; flex-direction:column; align-items:stretch; gap:1rem; padding:1rem}
+  .preview-close {top:1.2rem; right:1.2rem}
+  .preview-body figure img {height:clamp(9rem,34svh,23rem)}
+  .preview-body figcaption {font-size:.8rem; padding-top:.55rem}
+  .preview-copy {padding:0 .35rem .2rem}
+  .project-preview .preview-copy h2 {font-size:clamp(1.65rem,7.4vw,2.2rem)}
+  .preview-copy p {margin:.65rem 0 1.15rem; font-size:.97rem; line-height:1.4}
+  .preview-thumbs button {aspect-ratio:1.45; max-height:12svh}
+}
+@media (max-height:670px) and (orientation:portrait) {
+  .preview-body {gap:.8rem}
+  .preview-body figure img {height:31svh}
+  .preview-copy p {font-size:.92rem; line-height:1.36}
+  .preview-thumbs button {max-height:11svh}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .project-preview {width:min(96vw,48rem); max-height:96dvh}
+  .preview-body {padding:.8rem; gap:1rem; grid-template-columns:1fr 1.2fr}
+  .preview-body figure img {height:67svh; min-height:10rem}
+  .preview-copy {padding:.5rem .4rem}
+  .project-preview .preview-copy h2 {font-size:1.55rem; margin-right:2rem}
+  .preview-copy p {font-size:.92rem; line-height:1.3; margin:.8rem 0}
+  .preview-thumbs button {height:17svh; aspect-ratio:auto}
+}
+
+/* Keep the same left edge from the name through the simulator. */
+.motion-page {
+  --story-left:5.5vw;
+  --story-width:min(37vw, 42rem);
+  --bar-height:calc(clamp(4rem, 9svh, 5.75rem) + env(safe-area-inset-top));
+}
+.experience-recap {padding-left:var(--story-left); color:white}
+.recap-pin {padding-block:3rem}
+.recap-stack {
+  --recap-size:clamp(1.2rem,min(1.55vw + .65rem,4.65svh),3.35rem);
+  display:grid; gap:3rem; text-align:left; width:min(39.5vw,68rem);
+  grid-template-columns:minmax(0,1fr);
+  font:350 var(--recap-size)/1.23 var(--font);
+}
+.recap-opening p + p {margin-top:.65em}
+.recap-stack p {
+  margin:0; color:inherit; text-wrap:pretty; overflow-wrap:anywhere;
+  font:inherit; letter-spacing:-.025em;
+  text-shadow:0 1px 8px rgb(8 13 28 / 55%);
+}
+.recap-stack .recap-hook {
+  font-size:1.18em; line-height:1.1; font-weight:400; letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.recap-stack strong {font-weight:700}
+@media (prefers-reduced-motion:no-preference) {
+  .motion-page {overflow-anchor:none}
+  .motion-page .descent.opening {min-height:100svh}
+  .motion-page .descent.opening {opacity:var(--intro-opacity,1)}
+  .experience-recap.is-animated {height:calc(450svh + var(--reading-space, 0svh))}
+  .is-animated .recap-pin {
+    position:sticky; top:0; height:100svh; box-sizing:border-box;
+    padding:0; display:grid; align-items:center;
+  }
+  .is-animated .recap-stack {align-items:start; gap:0}
+  .is-animated .recap-stack > * {grid-area:1/1; opacity:var(--presence,0)}
+  .is-animated .recap-word {
+    --reveal:clamp(0,calc(var(--arrival,0) - var(--delay)),1);
+    display:inline-block; opacity:var(--reveal);
+    transform:translateY(calc((1 - var(--reveal)) * .25em));
+  }
+  .motion-study.ready .motion-pin {
+    mask-image:linear-gradient(to right,transparent 44%,black 47%);
+  }
+}
+@media(max-width:700px) {
+  .motion-page {--story-left:6vw;--story-width:min(88vw,31rem)}
+  .recap-stack {width:100%; --recap-size:clamp(1rem,min(5.62vw,3.35svh),2.15rem)}
+  .recap-stack .recap-hook {font-size:min(1.18em,6.4vw)}
+  .experience-recap {padding-right:var(--story-left)}
+  .motion-page .descent.opening h1 {font-size:clamp(2rem,10vw,3.7rem)}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference) {
+  .motion-study.ready .motion-pin {mask-image:linear-gradient(black 46%,transparent 51%)}
+  /* Keep the first line clear even as the two strands open outward. */
+  .is-animated .recap-pin {padding:51.5svh 0 2.5svh; align-items:start}
+  .motion-page .descent.opening {padding-bottom:12svh}
+}
+@media(min-width:701px) and (max-height:500px) and (prefers-reduced-motion:no-preference) {
+  .recap-stack {--recap-size:clamp(1rem,4.15svh,1.25rem)}
+  .is-animated .recap-pin {padding-top:var(--bar-height)}
+}
+@media(max-width:700px) and (max-height:500px) and (prefers-reduced-motion:no-preference) {
+  .recap-stack {--recap-size:clamp(1rem,min(5.4vw,3.7svh),1.16rem); line-height:1.18}
+  .recap-opening p + p {margin-top:.5em}
+  .motion-page .descent.opening {padding-bottom:5svh}
+}
+@media(max-width:389px) and (max-height:370px) and (prefers-reduced-motion:no-preference) {
+  .recap-stack {--recap-size:.9rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .motion-page .passage,.recap-stack {width:100%;max-width:38rem}
+  .experience-recap {padding-right:var(--story-left)}
+  .motion-page .simulator-still {position:static; margin:auto; width:min(90%,40rem)}
+}
+
+/* Keep the spectrum along the lower edge, clear of the photographs. */
+.spectrum-shore {
+  position: relative;
+  margin-top:-1px; /* Cover fractional pixels at the sticky gallery edge. */
+  height:clamp(4rem,10vw,10rem);
+  pointer-events: none;
+}
+.spectrum-shore svg {
+  display:block; width:100%; height:100%;
+  background:linear-gradient(transparent, #c4c9cf);
+}
+.centroid-sticks, .spectrum-ground {transform-origin: center bottom; transform-box: view-box}
+@media (prefers-reduced-motion: no-preference) {
+  /* Slow just the visible layers. Keep the three navigation targets in normal flow. */
+  .motion-page:has(.motion-study.ready) {--peak-space:85svh}
+  .motion-study.ready .motion-pin.assembling, .ready .project-stage, .spectrum-shore {
+    translate:0 var(--peak-shift,0px);
+  }
+  .motion-page #contact {margin-top:var(--peak-space,0px)}
+  #contact .closing-cover {translate:0 calc(var(--peak-shift,0px) - var(--peak-space,0px))}
+  .centroid-sticks {transform: scaleY(var(--stick-growth,1))}
+  .spectrum-ground {transform: scaleY(var(--ground-growth,1))}
+}
+
+/* Balance the two lines on the photograph independently of the location. */
+.motion-page #contact .closing-cover {
+  min-height:100dvh; padding-block:var(--bar-height);
+  display:grid; place-items:center; grid-template-columns:minmax(0,1fr);
+}
+#contact .close-contact {padding:0 .5rem}
+#contact-heading {margin:0; text-wrap:balance}
+.close-contact h2 span {
+  display:block; margin:0 0 .3em; font-size:min(.54em,7.1vw);
+  line-height:1.15; letter-spacing:-.025em;
+}
+#contact .folio-kicker {
+  position:absolute; inset-inline:1rem;
+  bottom:calc(clamp(1.75rem,5svh,4.5rem) + env(safe-area-inset-bottom));
+}
+
+/* A transparent bar keeps both links and the menu accessible as the page moves. */
+.portfolio-bar {
+  position:fixed; inset:0 0 auto; z-index:20; display:flex; align-items:center;
+  justify-content:space-between; height:var(--bar-height);
+  padding:env(safe-area-inset-top) var(--story-left) 0; pointer-events:none;
+}
+.portfolio-bar::before {
+  /* One continuous falloff across twice the bar height, with a soft tail. */
+  --fade:linear-gradient(to bottom,
+    #000, #000000fd, #000000f8, #000000ee, #000000e0, #000000ce,
+    #000000b9, #000000a1, #00000089, #00000070, #00000059,
+    #00000044, #00000033, #00000024, #00000019, #00000010,
+    #0000000a, #00000006, #00000003, #00000001, transparent);
+  content:""; position:absolute; inset:0 0 -100%; z-index:-1; opacity:.17;
+  /* Tiny, static monochrome dither keeps adjacent shades from forming stripes. */
+  background:#080f20cf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.87' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  -webkit-mask-image:var(--fade); mask-image:var(--fade);
+}
+.portfolio-bar.over-content::before {
+  opacity:1; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+}
+.portfolio-bar nav {display:flex;gap:clamp(1.25rem,2.1vw,2rem)}
+.portfolio-bar a,.menu-disc {pointer-events:auto;touch-action:manipulation}
+.portfolio-bar a {
+  color:white; display:inline-flex; align-items:center; min-height:44px;
+  font:400 .91rem/1.2 var(--font); text-decoration:none;
+  text-shadow:0 1px 5px #050d25a6;
+}
+.portfolio-bar a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.32em}
+.menu-disc {
+  position:relative; isolation:isolate;
+  display:grid; place-items:center; width:46px; height:46px; padding:0;
+  margin-right:-11px; border:0; border-radius:50%; cursor:pointer;
+  appearance:none; color:white; background:transparent;
+}
+.menu-glyph {
+  width:23px; height:16px; display:grid; place-items:center; pointer-events:none;
+  filter:drop-shadow(0 1px 3px #03091780);
+}
+.menu-glyph span {
+  grid-area:1/1; width:100%; height:2px; background:currentColor; border-radius:2px;
+}
+.menu-glyph span:first-child {translate:0 -7px}
+.menu-glyph span:last-child {translate:0 7px}
+.is-open .menu-glyph span:first-child {translate:0 0; transform:rotate(135deg) scaleX(1.09)}
+.is-open .menu-glyph span:last-child {translate:0 0; transform:rotate(45deg) scaleX(1.09)}
+.is-open .menu-glyph span:nth-child(2) {transform:scaleX(0); opacity:0}
+/* Lock only the viewport. A scrolling body would unpin the canvas behind the menu. */
+html:has(.motion-page) {scrollbar-gutter:stable}
+html:has(.motion-page dialog[open]) {overflow:hidden}
+body.motion-page:has(dialog[open]) {overflow:visible}
+.portfolio-drawer {
+  --edge:clamp(8px,1vw,16px);
+  --top-inset:min(var(--edge),calc((var(--bar-height) - 48px) / 2));
+  --anchor-x:calc(var(--story-left) + 12px - var(--edge));
+  --anchor-y:calc((var(--bar-height) + env(safe-area-inset-top)) / 2 - var(--top-inset));
+  --menu-radius:clamp(1.65rem,2.75vw,2.35rem);
+  position:fixed; inset:0; margin:0; width:100%; max-width:none; height:100%;
+  max-height:none; padding:0; border:0; overflow:hidden; overscroll-behavior:contain;
+  background:transparent;
+}
+/* Fade the scrim independently so the glass keeps sampling the page during motion. */
+.portfolio-drawer::backdrop {background:transparent}
+.portfolio-drawer.is-open {background-color:rgb(2 5 18 / 22%)}
+.portfolio-menu-panel {
+  position:absolute; inset:var(--top-inset) var(--edge) var(--top-inset) auto;
+  width:calc(min(clamp(19rem,30vw,32rem),88vw) - var(--edge));
+  border-radius:var(--menu-radius); overflow:hidden;
+  background-color:#161729; color:#f7f8ff;
+  box-shadow:0 18px 62px -12px #03091e61, 0 3px 12px #04071a24;
+  transform-origin:calc(100% - var(--anchor-x)) var(--anchor-y);
+  opacity:0;
+}
+.is-open .portfolio-menu-panel {opacity:1}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)) {
+  .portfolio-menu-panel {
+    --frost:blur(5px) saturate(145%);
+    background:linear-gradient(155deg, #29314e70, #10142d90 53%, #1d213b78);
+    -webkit-backdrop-filter:var(--frost);
+    backdrop-filter:var(--frost);
+  }
+  .portfolio-bar:not(.over-content) + .portfolio-drawer .portfolio-menu-panel {--frost:blur(3px) saturate(133%)}
+  @supports (backdrop-filter:blur(1px) url(#menu-lens)) {
+    .portfolio-menu-panel {backdrop-filter:var(--frost) url(#menu-lens)}
+  }
+}
+/* Keep the lens and edge reflections behind the controls. */
+.portfolio-menu-panel::before,.portfolio-menu-panel::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+}
+.portfolio-menu-panel::before {
+  background:radial-gradient(ellipse 90% 55% at -10% -12%,#f4f9ff30,transparent 85%),
+             radial-gradient(ellipse 85% 45% at 110% 115%,#c6ceff18,transparent);
+  box-shadow:inset 1px 1px 3px #ffffff36, inset 0 -2px 5px #cad7ff25, inset 0 0 18px #ceefff12;
+}
+.portfolio-menu-panel::after {
+  padding:1px;
+  background:linear-gradient(134deg,#fffD, #f3f8ff59 14%, #dce2ff17 39%, #eef4ff38 72%, #fffA);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+}
+.portfolio-menu-open[aria-expanded="true"] {opacity:0}
+.portfolio-menu-close {
+  /* Equal clearance from the top and right edges, including on narrow panels. */
+  --center:max(34px,var(--menu-radius));
+  position:absolute; z-index:1; margin:0;
+  top:calc(var(--top-inset) + env(safe-area-inset-top) + var(--center) - 23px);
+  right:calc(var(--edge) + var(--center) - 23px);
+}
+.portfolio-menu-body {
+  position:relative; height:100%; overflow:auto; overscroll-behavior:contain;
+  display:flex; flex-flow:column;
+  padding:calc(var(--bar-height) - var(--top-inset)) clamp(1.8rem,3vw,3rem) calc(3rem - var(--top-inset));
+}
+.portfolio-menu-body nav {display:grid; gap:.35rem; margin-block:auto}
+.portfolio-menu-body nav a {
+  position:relative; isolation:isolate;
+  color:inherit; text-decoration:none; padding:.22rem 0; display:flex; align-items:center; min-height:48px;
+  font:400 clamp(2.25rem,3.3vw,4rem)/1.13 Georgia,serif; letter-spacing:-.035em;
+  text-shadow:0 1px 6px #080d242b;
+}
+.portfolio-menu-body a span {pointer-events:none; transform-origin:left center}
+.portfolio-menu-body a:is(:hover,:focus-visible,:active) {color:white;text-decoration:none}
+/* The light expands behind the label without changing the clickable area. */
+.menu-disc::before, .portfolio-menu-body a::before {
+  content:""; position:absolute; inset:1px; border-radius:inherit; z-index:-1;
+  pointer-events:none; opacity:var(--lit,0);
+  background:
+    radial-gradient(ellipse 65% 140% at var(--glint,30%) 0%,#effaff57,transparent 80%),
+    linear-gradient(125deg,#d6ebff21,#a0a4ff29 68%,#bdceff40);
+  box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 1px #dbe6ff66,0 4px 14px #050c2c30;
+}
+.portfolio-menu-body a::before {inset:0 -.44em; border-radius:.48em}
+:is(.menu-disc,.portfolio-menu-body a):is(:focus-visible,:active) {--lit:1}
+@media (hover:hover) {
+  :is(.menu-disc,.portfolio-menu-body a):hover {--lit:1}
+}
+.portfolio-menu-body a:focus-visible {outline:none}
+.portfolio-menu-body a:focus-visible::before {outline:2px solid #b7d2ff}
+.menu-disc:focus-visible {outline:2px solid #9dbbff; outline-offset:3px}
+.portfolio-menu-close:focus-visible {outline-offset:-4px}
+@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
+  .portfolio-menu-panel {background:#161729; -webkit-backdrop-filter:none; backdrop-filter:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .portfolio-bar::before {transition:opacity .24s ease}
+  .menu-disc::before,.portfolio-menu-body a::before {
+    scale:calc(.82 + .18 * var(--lit,0));
+    transition:scale .26s cubic-bezier(.2,.8,.2,1.1), opacity .18s ease;
+  }
+  .menu-glyph {scale:calc(1 + .14 * var(--lit,0)); transition:scale .2s ease}
+  .portfolio-menu-body a span {
+    transform:translateX(calc(.09em * var(--lit,0))) scale(calc(1 + .065 * var(--lit,0)));
+    transition:transform .23s cubic-bezier(.2,.8,.2,1.1);
+  }
+  /* Gather the bars, turn them together, then unwind in reverse on dismissal. */
+  .menu-glyph span {
+    transition:transform .15s ease-out, translate .12s .09s ease-out, opacity .09s .11s;
+  }
+  .is-open .menu-glyph span {
+    transition:translate .14s ease-in-out, transform .27s .08s cubic-bezier(.23,.8,.28,1.06), opacity .09s;
+  }
+  .portfolio-drawer {transition:background-color .21s ease}
+  /* Start and finish the turn at the original hamburger position. */
+  .portfolio-menu-close {transition:translate .21s cubic-bezier(.4,0,.55,1)}
+  .portfolio-drawer:not(.is-open) .portfolio-menu-close {
+    translate:calc(var(--center) - var(--anchor-x)) calc(var(--anchor-y) - env(safe-area-inset-top) - var(--center));
+  }
+  .is-open .portfolio-menu-close {
+    transition:translate .35s cubic-bezier(.18,.82,.23,1);
+  }
+  .portfolio-menu-panel {
+    transform:scale(.91);
+    transition:transform .21s cubic-bezier(.4,0,.55,1), opacity .18s ease-in;
+  }
+  .portfolio-drawer.is-open {transition-duration:.34s}
+  .is-open .portfolio-menu-panel {
+    transform:scale(1);
+    transition:transform .38s cubic-bezier(.18,.82,.23,1), opacity .25s ease-out;
+  }
+}
