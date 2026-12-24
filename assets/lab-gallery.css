@@ -421,8 +421,8 @@ body.motion-page:has(dialog[open]) {overflow:visible}
 }
 .portfolio-menu-panel {
   position:absolute; top:var(--top-inset); right:var(--edge);
-  width:calc(min(clamp(19rem,30vw,32rem),88vw) - var(--edge));
-  height:max(50svh,12.5rem); max-height:calc(100% - 2 * var(--top-inset));
+  width:min(74vw,clamp(15.5rem,25vw,27rem));
+  height:clamp(16.5rem,10rem + 10vw,23rem); max-height:calc(100% - 2 * var(--top-inset));
   border-radius:var(--menu-radius); overflow:hidden;
   background-color:#161729; color:#f7f8ff;
   box-shadow:0 18px 62px -12px #03091e61, 0 3px 12px #04071a24;
@@ -469,6 +469,7 @@ body.motion-page:has(dialog[open]) {overflow:visible}
 }
 .portfolio-menu-body a span {pointer-events:none; transform-origin:center}
 @media (max-height:560px) {
+  .portfolio-menu-panel {height:clamp(11.5rem,41svh,14rem)}
   .portfolio-menu-body nav {gap:.12rem}
   .portfolio-menu-body nav a {font-size:clamp(1.45rem,6.4svh,2rem); min-height:44px; padding:0}
 }
