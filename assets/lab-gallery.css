@@ -1,4 +1,4 @@
-/* A single pullback ends with all seven projects within reach. */
+/* A single pullback ends with six project covers. */
 .project-zoom {position:relative; color:#1c2025}
 #projects {display:block; outline:none}
 .project-stage, .spectrum-shore {
@@ -28,7 +28,8 @@
 }
 .project-images .bike-screens img:first-child {order:1}
 .project-images .bike-screens img:last-child {order:2}
-.project-images .shot-simulator img[data-slide] {display:none}
+.project-images .shot-lcms img {object-position:74% 50%}
+.project-images .shot-automation img {object-position:50% 60%}
 .project-shot .shot-label {pointer-events:none}
 .project-images .shot-simulator {background:#d4dae0}
 .project-images .shot-simulator img {position:static; width:93%; margin:auto; object-fit:contain}
@@ -87,51 +88,41 @@
     --x:50%; --y:50%; --w:var(--model-size); --h:var(--model-size); --angle:0deg;
     background:transparent; border-radius:50%; box-shadow:none; overflow:visible;
   }
-  .ready .shot-simulator img[data-slide] {
-    display:block; position:absolute; width:min(23vw,44svh); height:21svh;
-    top:calc(50% + 2svh); left:calc(50% + var(--side)); border-radius:clamp(.75rem,1.35vw,1.5rem);
-    translate:-50% -50%; rotate:var(--tilt); object-fit:cover;
-    box-shadow:0 2px 3px #1f28331c,0 16px 30px -12px #121d2b54;
-  }
-  .shot-simulator [data-slide="1"] {--side:-33.5vw; --tilt:4deg}
-  .shot-simulator [data-slide="2"] {--side:33.5vw; --tilt:-5deg}
   .shot-fit        {--x:22%; --y:22%; --w:min(30vw,49svh); --h:27%; --angle:-4deg}
   .shot-automation {--x:78%; --y:22%; --w:min(30vw,49svh); --h:26%; --angle:4deg}
-  .shot-lcms       {--x:18%; --y:81%; --w:min(25vw,46svh); --h:24%; --angle:-4deg}
-  .shot-proteomics {--x:50%; --y:86%; --w:min(25vw,45svh); --h:18%; --angle:3deg}
-  .shot-service    {--x:82%; --y:81%; --w:min(25vw,46svh); --h:24%; --angle:4deg}
+  .shot-lcms       {--x:17%; --y:59%; --w:min(25vw,46svh); --h:29%; --angle:-4deg}
+  .shot-proteomics {--x:50%; --y:85%; --w:min(33vw,49svh); --h:19%; --angle:3deg}
+  .shot-service    {--x:83%; --y:59%; --w:min(25vw,46svh); --h:29%; --angle:4deg}
+  @media (min-aspect-ratio:11/10) and (max-aspect-ratio:7/5) {
+    .shot-fit,.shot-automation {--y:19%}
+  }
   @media (hover:hover) {
     /* Position first so scaling never changes the center of a photograph. */
-    .ready .project-shot:not(.shot-simulator), .ready .shot-simulator img[data-slide],
+    .ready .project-shot:not(.shot-simulator),
     .ready .project-disc, .ready .motion-pin.assembling canvas {
       transition:scale .46s var(--hover-ease), box-shadow .46s var(--hover-ease);
     }
-    .ready .project-shot:not(.shot-simulator):is(:hover,:focus-visible),
-    .ready .shot-simulator img[data-slide]:hover {
+    .ready .project-shot:not(.shot-simulator):is(:hover,:focus-visible) {
       scale:1.035;
       box-shadow:0 3px 5px #1f28331a,0 21px 40px -12px #121d2b6e;
     }
-    /* The center and the two side photos share one button. */
-    .motion-study.ready:has(.shot-simulator:hover):not(:has(.shot-simulator [data-slide]:hover))
+    .motion-study.ready:has(.shot-simulator:hover)
       :is(.project-disc, .motion-pin.assembling canvas) {scale:1.035}
   }
 }
 @media (max-aspect-ratio:11/10) and (prefers-reduced-motion:no-preference) {
   .shot-fit        {--x:30%; --y:21%; --w:49%; --h:min(20%,40vw); --angle:-4deg}
   .shot-automation {--x:78%; --y:22%; --w:32%; --h:min(19%,42vw); --angle:5deg}
-  .shot-lcms       {--x:18%; --y:77%; --w:25%; --h:min(22%,45vw); --angle:-5deg}
-  .shot-proteomics {--x:50%; --y:82%; --w:26%; --h:min(18%,40vw); --angle:3deg}
-  .shot-service    {--x:82%; --y:77%; --w:25%; --h:min(22%,45vw); --angle:5deg}
-  .ready .shot-simulator img[data-slide] {top:50%; width:21vw; height:min(20svh,43vw)}
-  .shot-simulator [data-slide="1"] {--side:-36.5vw}
-  .shot-simulator [data-slide="2"] {--side:36.5vw}
+  .shot-lcms       {--x:13%; --y:55%; --w:22%; --h:min(23%,30vw); --angle:-4deg}
+  .project-images .shot-lcms img {object-position:90% 50%}
+  .shot-proteomics {--x:50%; --y:81%; --w:62%; --h:min(19%,29vw); --angle:3deg}
+  .shot-service    {--x:87%; --y:55%; --w:22%; --h:min(23%,30vw); --angle:4deg}
 }
 @media (min-aspect-ratio:3/4) and (max-aspect-ratio:11/10) and (prefers-reduced-motion:no-preference) {
   .shot-fit        {--x:24%; --y:20%; --w:35%; --h:19%}
   .shot-automation {--x:76%; --y:20%; --w:34%; --h:18%}
-  .shot-lcms,.shot-service {--y:79%; --h:19%}
-  .shot-proteomics {--y:84%; --h:17%}
-  .ready .shot-simulator img[data-slide] {width:20vw; height:21svh}
+  .shot-lcms,.shot-service {--y:56%; --h:23%}
+  .shot-proteomics {--y:84%; --w:48%; --h:19%}
 }
 @media (max-width:760px), (max-height:520px) {
   .project-shot .shot-label {font-size:clamp(.72rem,3.15vw,.9rem); padding:1.65rem .35rem .65rem; justify-content:center; text-align:center; text-wrap:balance}
@@ -147,22 +138,29 @@
 
 /* Project text and extra images are available only in a preview. */
 .project-preview {
-  position:fixed; inset:0; width:min(59rem,92vw); max-width:none; max-height:91dvh;
+  --preview-width:62rem; --photo-column:1.2fr;
+  position:fixed; inset:0; width:min(var(--preview-width),92vw); max-width:none; max-height:91dvh;
   padding:0; margin:auto; border:none; border-radius:1.35rem; background:#191a1e;
   color:#fff; box-shadow:0 24px 75px #07101f55; overscroll-behavior:contain;
 }
+/* Give phone screens, vertical photos and wide plots their own proportions. */
+#preview-fit {--preview-width:min(51rem,calc(39svh + 29rem)); --photo-column:.8fr}
+#preview-automation {--preview-width:58rem; --photo-column:1.06fr}
+#preview-proteomics {--preview-width:73rem; --photo-column:1.65fr}
 .project-preview::backdrop {background:rgb(13 19 29 / 62%); backdrop-filter:blur(8px)}
 .preview-body {
-  display:grid; grid-template-columns:1.1fr 1fr; align-items:center;
+  display:grid; grid-template-columns:minmax(0,var(--photo-column)) minmax(0,1fr); align-items:center;
   position:relative; padding:clamp(1rem,2vw,1.65rem); gap:clamp(1.5rem,3.5vw,3.25rem);
 }
 .preview-body figure {margin:0; min-width:0; color:#b9bbc2}
 .preview-body figure img {
-  height:clamp(17rem,58svh,32rem); width:100%; object-fit:contain; background:#0e1014;
+  /* The image itself defines the frame, including after a swipe or resize. */
+  width:auto; height:auto; max-width:100%; max-height:min(71svh,40rem);
+  margin-inline:auto; object-fit:cover;
   border-radius:.9rem; touch-action:pan-y pinch-zoom;
 }
 .preview-body figcaption {padding:.85rem 0 0; text-align:center; font:400 .85rem/1.35 var(--font)}
-.preview-copy {padding:2.3rem 1rem 1.35rem 0}
+.preview-copy {padding:2.75rem 1rem 1.35rem 0}
 .project-preview .preview-copy h2 {font:500 clamp(2rem,3.75vw,3.5rem)/1.04 var(--font); letter-spacing:-.045em; margin:0; text-wrap:balance}
 .preview-copy p {
   margin:1rem 0 1.65rem; color:#d5d6da; text-wrap:pretty;
@@ -171,13 +169,18 @@
 .preview-thumbs {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem}
 .preview-thumbs button {
   position:relative; display:block; background:#686c73; border:0; padding:0; border-radius:.6rem;
-  opacity:.65; cursor:pointer; aspect-ratio:1.32; min-height:44px;
+  opacity:.65; cursor:pointer; aspect-ratio:1.32; min-height:44px; width:100%; min-width:0;
 }
 .preview-thumbs button:is(:hover,:focus-visible,[aria-pressed=true]) {opacity:1}
 .preview-thumbs button[aria-pressed=true] {outline:2px solid white; outline-offset:2px}
 .preview-thumbs button:focus-visible {outline:3px solid #9ac7ff; outline-offset:3px}
 .preview-thumbs button img {position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:inherit}
 #preview-fit .preview-thumbs img {object-position:50% 41%}
+#preview-proteomics .preview-thumbs button {aspect-ratio:2.15}
+@media (min-width:681px) and (min-height:521px) {
+  #preview-fit .preview-thumbs button {aspect-ratio:.58; max-height:29svh}
+  #preview-automation .preview-thumbs button {aspect-ratio:.82; max-height:26svh}
+}
 .preview-close {
   position:absolute; top:.75rem; right:.75rem; display:grid; place-items:center; width:44px; height:44px;
   cursor:pointer; border-radius:50%; border:none; background:#131418cf; color:white;
@@ -193,27 +196,40 @@
 }
 @media (max-width:680px) and (orientation:portrait) {
   .project-preview {width:min(92vw,30rem); max-height:94dvh}
-  .preview-body {display:flex; flex-direction:column; align-items:stretch; gap:1rem; padding:1rem}
-  .preview-close {top:1.2rem; right:1.2rem}
-  .preview-body figure img {height:clamp(9rem,34svh,23rem)}
+  .preview-body {
+    grid-template-columns:minmax(0,1fr) 44px;
+    grid-template-areas:"photo photo" "title close" "text text" "thumbs thumbs";
+    gap:.65rem .45rem; padding:1rem;
+  }
+  .preview-body figure {grid-area:photo}
+  .preview-close {grid-area:close; position:static; margin-block:-.25rem}
+  .preview-body figure img {max-height:clamp(10rem,94svh - 19rem,51svh)}
   .preview-body figcaption {font-size:.8rem; padding-top:.55rem}
-  .preview-copy {padding:0 .35rem .2rem}
-  .project-preview .preview-copy h2 {font-size:clamp(1.65rem,7.4vw,2.2rem)}
-  .preview-copy p {margin:.65rem 0 1.15rem; font-size:.97rem; line-height:1.4}
+  .preview-copy {display:contents}
+  .project-preview .preview-copy h2 {grid-area:title; font-size:clamp(1.65rem,7.4vw,2.2rem); margin-left:.35rem}
+  .preview-copy p {grid-area:text; margin:0 .35rem; font-size:.97rem; line-height:1.4}
+  .preview-thumbs {grid-area:thumbs; margin:.5rem .35rem .2rem}
   .preview-thumbs button {aspect-ratio:1.45; max-height:12svh}
+  /* Use the space beside the tall app screens for their three thumbnails. */
+  #preview-fit {width:min(92vw, max(17rem,66svh - 5.25rem),27rem)}
+  #preview-fit .preview-body {
+    grid-template-columns:minmax(0,1fr) minmax(0,calc(25% - 44px)) 44px;
+    grid-template-areas:"photo thumbs thumbs" "title title close" "text text text";
+  }
+  #preview-fit figure img {max-height:calc(94svh - 13rem)}
+  #preview-fit .preview-thumbs {grid-template-columns:1fr; margin:0 .25rem 1.6rem; gap:.5rem}
+  #preview-fit .preview-thumbs button {aspect-ratio:.56; max-height:calc(28svh - 4.25rem)}
 }
 @media (max-height:670px) and (orientation:portrait) {
-  .preview-body {gap:.8rem}
-  .preview-body figure img {height:31svh}
   .preview-copy p {font-size:.92rem; line-height:1.36}
   .preview-thumbs button {max-height:11svh}
 }
 @media (max-height:520px) and (orientation:landscape) {
   .project-preview {width:min(96vw,48rem); max-height:96dvh}
   .preview-body {padding:.8rem; gap:1rem; grid-template-columns:1fr 1.2fr}
-  .preview-body figure img {height:67svh; min-height:10rem}
+  .preview-body figure img {max-height:calc(96svh - 5rem)}
   .preview-copy {padding:.5rem .4rem}
-  .project-preview .preview-copy h2 {font-size:1.55rem; margin-right:2rem}
+  .project-preview .preview-copy h2 {font-size:1.55rem; margin-right:2.8rem}
   .preview-copy p {font-size:.92rem; line-height:1.3; margin:.8rem 0}
   .preview-thumbs button {height:17svh; aspect-ratio:auto}
 }
