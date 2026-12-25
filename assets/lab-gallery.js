@@ -7,48 +7,27 @@
   if (!projects || !contact) return;
 
   const ridge = document.querySelector(".spectrum-shore");
-  const spacer = document.querySelector(".peak-travel");
-  const cover = contact.querySelector(".closing-cover");
-  const nativeScroll = CSS.supports("(animation-timeline:--peaks) and (timeline-scope:--peaks) and (animation-range:0% 100%)");
-  const layers = [document.querySelector(".motion-pin"), projects.querySelector(".project-stage"), ridge, cover];
-  const sticks = ridge.querySelector(".centroid-sticks");
-  const ground = ridge.querySelector(".spectrum-ground");
-  const smoothStep = t => t * t * (3 - 2 * t);
-  let lastShift = 0, lastGrowth = -1;
+  const peaks = ridge.querySelector("svg");
+  const nativePeaks = CSS.supports("(view-timeline-name:--peaks) and (animation-timeline:--peaks) and (animation-range:contain 0% contain 45%)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   function updateScroll() {
-    const height = Math.max(1, window.innerHeight);
-    const seam = contact.getBoundingClientRect().top;
-    const extra = nativeScroll ? 0 : spacer.getBoundingClientRect().height;
-    bar.classList.toggle("over-content", projects.getBoundingClientRect().top <= 0 && seam > height * .18);
-    if (nativeScroll) return;
-    // Older browsers use the same curve, applied locally without restyling the whole page.
-    if (!extra) {
-      if (lastGrowth !== -1) {
-        for (const layer of [...layers, sticks, ground]) layer.style.removeProperty("transform");
-        lastShift = 0;
-        lastGrowth = -1;
-      }
+    const height = window.innerHeight;
+    const edge = ridge.getBoundingClientRect();
+    bar.classList.toggle("over-content", projects.getBoundingClientRect().top <= 0 && edge.bottom > height * .18);
+    if (nativePeaks) return;
+    if (reducedMotion.matches) {
+      peaks.style.removeProperty("transform");
       return;
     }
-    const travel = Math.max(0, height + extra - seam);
-    const shift = extra * smoothStep(Math.min(1, travel / (height + extra)));
-    if (shift !== lastShift) {
-      lastShift = shift;
-      for (const layer of layers) layer.style.transform = shift ? `translateY(${shift}px)` : "";
-    }
-    // Start at the visible baseline and finish before the contact headline arrives.
-    const growth = Math.min(1, travel / (extra + height * .35));
-    if (growth !== lastGrowth) {
-      lastGrowth = growth;
-      const smooth = smoothStep(growth);
-      sticks.style.transform = `scaleY(${.08 + .92 * smooth})`;
-      ground.style.transform = `scaleY(${.06 + .94 * smooth * smooth})`;
-    }
+    // Match the CSS contain range from the moment the baseline enters the viewport.
+    const range = Math.max(1, (height - edge.height) * .45);
+    const growth = Math.min(1, Math.max(0, (height - edge.bottom) / range));
+    peaks.style.transform = `scaleY(${.08 + .92 * growth})`;
   }
   window.addEventListener("scroll", updateScroll, {passive:true});
   window.addEventListener("resize", updateScroll);
   window.addEventListener("pageshow", updateScroll);
-  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", updateScroll);
+  reducedMotion.addEventListener("change", updateScroll);
   updateScroll();
 
   // One persistent button owns the three strokes. No focus handoff or glyph swap.

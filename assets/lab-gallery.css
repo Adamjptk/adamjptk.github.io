@@ -47,7 +47,8 @@
 .project-shot:focus-visible {outline:3px solid #304775; outline-offset:4px}
 @media (prefers-reduced-motion:no-preference) {
   .motion-study.ready {
-    --zoom-length:125svh;
+    /* Release the gallery as soon as pullback() finishes in molecules.js. */
+    --zoom-length:97svh;
     /* The length of the final gallery is independent of the original sky. */
     background-size:100% calc(100% - var(--zoom-length) + 118svh);
     background-repeat:no-repeat;
@@ -58,7 +59,7 @@
   .motion-study.ready .motion-pin.assembling {mask-image:none}
   .ready .machine-formation {position:relative; height:112svh}
   .ready .project-zoom {margin-top:-100svh; height:calc(100svh + var(--zoom-length))}
-  .ready #projects {position:absolute; top:105svh}
+  .ready #projects {position:absolute; top:var(--zoom-length)}
   .ready .project-stage {
     position:sticky; top:0; height:100svh; opacity:var(--silver,0);
     overflow:clip; isolation:isolate;
@@ -311,39 +312,27 @@
   height:clamp(4rem,10vw,10rem);
   pointer-events: none;
 }
-.spectrum-shore svg {
-  display:block; width:100%; height:100%;
+.spectrum-shore::before {
+  content:""; position:absolute; inset:0;
   background:linear-gradient(transparent, #c4c9cf);
 }
-.centroid-sticks, .spectrum-ground {transform-origin: center bottom; transform-box: view-box}
+.spectrum-shore svg {
+  position:relative; display:block; width:100%; height:100%;
+  transform-origin:center bottom;
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* Measure the extra travel on an untransformed spacer. The anchors never move. */
-  .motion-page #main:has(.motion-study.ready) {--peak-space:85svh; timeline-scope:--peaks}
-  .peak-travel {height:var(--peak-space,0px); view-timeline-name:--peaks}
-  #contact .closing-cover {top:calc(-1 * var(--peak-space,0px))}
-  @supports (animation-timeline:--peaks) and (timeline-scope:--peaks) and (animation-range:0% 100%) {
-    .motion-study.ready .motion-pin.assembling, .ready .project-stage,
-    .ready ~ .spectrum-shore, .ready ~ #contact .closing-cover {
-      animation:portfolio-peak-travel auto cubic-bezier(.33333,0,.66667,1) both;
+  /* The gallery, ridge and photo scroll together. Only the artwork changes height. */
+  @supports (view-timeline-name:--peaks) and (animation-timeline:--peaks) and (animation-range:contain 0% contain 45%) {
+    .spectrum-shore {view-timeline-name:--peaks}
+    .spectrum-shore svg {
+      animation:mountain-rise auto linear both;
       animation-timeline:--peaks;
-    }
-    .ready ~ .spectrum-shore :is(.centroid-sticks,.spectrum-ground) {
-      animation:mountain-rise auto cubic-bezier(.33333,0,.66667,1) both;
-      animation-timeline:--peaks;
-      animation-range:0% calc(var(--peak-space) + 35svh);
-    }
-    .ready ~ .spectrum-shore .spectrum-ground {
-      --base:.06;
-      animation-timing-function:cubic-bezier(.56,0,.68,1);
+      animation-range:contain 0% contain 45%;
     }
   }
 }
-@keyframes portfolio-peak-travel {
-  from {transform:translateY(0)}
-  to {transform:translateY(var(--peak-space))}
-}
 @keyframes mountain-rise {
-  from {transform:scaleY(var(--base,.08))}
+  from {transform:scaleY(.08)}
   to {transform:scaleY(1)}
 }
 
