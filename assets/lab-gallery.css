@@ -28,8 +28,7 @@
 }
 .project-images .bike-screens img:first-child {order:1}
 .project-images .bike-screens img:last-child {order:2}
-.project-images .shot-lcms img {object-position:74% 50%}
-.project-images .shot-automation img {object-position:50% 60%}
+.project-images .shot-proteomics img {object-position:50% 32%}
 .project-shot .shot-label {pointer-events:none}
 .project-images .shot-simulator {background:#d4dae0}
 .project-images .shot-simulator img {position:static; width:93%; margin:auto; object-fit:contain}
@@ -114,7 +113,6 @@
   .shot-fit        {--x:30%; --y:21%; --w:49%; --h:min(20%,40vw); --angle:-4deg}
   .shot-automation {--x:78%; --y:22%; --w:32%; --h:min(19%,42vw); --angle:5deg}
   .shot-lcms       {--x:13%; --y:55%; --w:22%; --h:min(23%,30vw); --angle:-4deg}
-  .project-images .shot-lcms img {object-position:90% 50%}
   .shot-proteomics {--x:50%; --y:81%; --w:62%; --h:min(19%,29vw); --angle:3deg}
   .shot-service    {--x:87%; --y:55%; --w:22%; --h:min(23%,30vw); --angle:4deg}
 }
